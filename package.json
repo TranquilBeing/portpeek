@@ -1,0 +1,58 @@
+{
+  "name": "portpeek",
+  "version": "1.0.0",
+  "description": "Cross-platform TypeScript CLI and library to inspect listening local ports, map ports to processes, find free ports, and wait for services.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yohan K <TranquilBeing>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TranquilBeing/portpeek.git"
+  },
+  "homepage": "https://github.com/TranquilBeing/portpeek#readme",
+  "bugs": {
+    "url": "https://github.com/TranquilBeing/portpeek/issues"
+  },
+  "keywords": [
+    "port",
+    "ports",
+    "netstat",
+    "lsof",
+    "ss",
+    "cli",
+    "networking",
+    "developer-tools",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "portpeek": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
